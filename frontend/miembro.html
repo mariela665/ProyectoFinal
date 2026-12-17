@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Cuenta - Socio</title>
+    <link rel="stylesheet" href="miembro.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <strong id="nombre-socio">Portal del Socio</strong> | <span id="num-socio"></span>
+    </div>
+    <button class="btn-salir" id="btn-cerrar-sesion">Cerrar Sesión</button>
+</header>
+
+<div class="container">
+    <div class="card resumen">
+        <div>
+            <h2 class="resumen-titulo">Saldo Pendiente Total</h2>
+            <p class="resumen-descripcion">Suma de cuotas mensuales y cargos extraordinarios por liquidar</p>
+        </div>
+        <div class="saldo-monto" id="saldo-total">$0.00</div>
+    </div>
+
+    <div class="card">
+        <h3>Mis Cuotas y Cargos Asignados</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Concepto</th>
+                    <th>Total</th>
+                    <th>Abonado</th>
+                    <th>Pendiente</th>
+                    <th>Estatus</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-cargos"></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Historial de Parcialidades Abonadas</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Recibo #</th>
+                    <th>Fecha y Hora</th>
+                    <th>Concepto Aplicado</th>
+                    <th>Método</th>
+                    <th>Referencia</th>
+                    <th>Monto Abonado</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-abonos"></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="miembro.js"></script>
+</body>
+</html>

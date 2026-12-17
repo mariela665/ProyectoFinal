@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador - Control Financiero</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+    <aside class="sidebar" aria-label="Menú del administrador">
+        <div class="sidebar-brand">
+            <strong>Control de Asociación</strong>
+
+        </div>
+        <nav class="module-nav" aria-label="Módulos">
+            <button type="button" class="module-nav-item active" data-modulo="tab-pagos" data-titulo="Cobrar y parcialidades" aria-current="page">
+                <span class="sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M7 15h3m5 0h2"></path></svg>
+                </span>
+                <span>Cobrar y parcialidades</span>
+            </button>
+            <button type="button" class="module-nav-item" data-modulo="tab-cargos" data-titulo="Cuotas y cargos">
+                <span class="sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18M8 14h3m-3 3h7"></path></svg>
+                </span>
+                <span>Cuotas y cargos</span>
+            </button>
+            <button type="button" class="module-nav-item" data-modulo="tab-egresos" data-titulo="Registrar egresos">
+                <span class="sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 19h14M5 21h14"></path></svg>
+                </span>
+                <span>Registrar egresos</span>
+            </button>
+            <button type="button" class="module-nav-item" data-modulo="tab-corte" data-titulo="Corte de caja">
+                <span class="sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m6 7H2"></path></svg>
+                </span>
+                <span>Corte de caja</span>
+            </button>
+            <button type="button" class="module-nav-item" data-modulo="tab-socios" data-titulo="Padrón de socios">
+                <span class="sidebar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1m1-14a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 5"></path></svg>
+                </span>
+                <span>Padrón de socios</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <strong id="admin-nombre"></strong>
+                <span>Administrador General</span>
+            </div>
+            <button class="btn-salir" id="btn-cerrar-sesion">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path></svg>
+                <span>Cerrar Sesión</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-content">
+        <div class="kpi-grid" id="financial-kpis">
+            <div class="kpi-card">
+                <p class="kpi-title">Total Recaudado</p>
+                <p class="kpi-value" id="kpi-recaudado">$0.00</p>
+            </div>
+            <div class="kpi-card">
+                <p class="kpi-title">Total de Egresos</p>
+                <p class="kpi-value" id="kpi-gastado">$0.00</p>
+            </div>
+            <div class="kpi-card">
+                <p class="kpi-title">Saldo Disponible en Caja</p>
+                <p class="kpi-value" id="kpi-disponible">$0.00</p>
+            </div>
+        </div>
+
+        <div class="module-toolbar">
+            <h1 id="module-current-title">Cobrar </h1>
+        </div>
+
+    <!-- SECCIÓN 1: RECEPCIÓN DE PAGOS Y PARCIALIDADES -->
+    <div id="tab-pagos" class="section active">
+        <h3>Registrar Pago o Abono </h3>
+        <form id="form-pago">
+            <div class="form-grid">
+                <div>
+                    <label>Seleccionar Socio</label>
+                    <select id="pago-socio" required></select>
+                </div>
+                <div>
+                    <label>Cargo Pendiente</label>
+                    <select id="pago-cargo" required></select>
+                </div>
+                <div>
+                    <label>Monto a Abonar ($)</label>
+                    <input type="number" step="0.01" min="0.01" id="pago-monto" required>
+                </div>
+                <div>
+                    <label>Método de Pago</label>
+                    <select id="pago-metodo" required>
+                        <option value="EFECTIVO">EFECTIVO</option>
+                        <option value="TRANSFERENCIA">TRANSFERENCIA</option>
+                        <option value="TARJETA">TARJETA</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Referencia </label>
+                    <input type="text" id="pago-referencia" >
+                </div>
+            </div>
+            <button type="submit" class="btn-success">Guardar</button>
+        </form>
+    </div>
+
+    <!-- SECCIÓN 2: CUOTAS MENSUALES Y CARGOS EXTRAORDINARIOS -->
+    <div id="tab-cargos" class="section">
+        <h3>Generar Cuotas Mensuales Ordinarias </h3>
+        <form id="form-cuotas-mensuales" class="form-cuotas-mensuales">
+            <div class="form-grid">
+                <div>
+                    <label>Mes</label>
+                    <select id="cuota-mes" required>
+                        <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+                        <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+                        <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+                        <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12" selected>Diciembre</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Año</label>
+                    <input type="number" id="cuota-anio" value="2026" min="2020" max="2035" step="1" required>
+                </div>
+                <div>
+                    <label for="cuota-vencimiento-display">Fecha Límite </label>
+                    <div class="date-field">
+                        <input type="text" class="date-display" id="cuota-vencimiento-display" placeholder="dd/mm/aaaa" readonly>
+                        <input type="date" class="date-picker" id="cuota-vencimiento" aria-label="Elegir fecha límite de cuotas">
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary">Generar Cuotas del Periodo</button>
+        </form>
+
+        <hr>
+
+        <h3>Emitir Cargo Extraordinario</h3>
+        <form id="form-cargo-extra">
+            <div class="form-grid">
+                <div>
+                    <label>Aplicar a</label>
+                    <select id="extra-socio">
+                        <option value="">TODOS LOS SOCIOS</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Concepto</label>
+                    <input type="text" id="extra-concepto" placeholder="Ej. Cooperación Fiesta" required>
+                </div>
+                <div>
+                    <label>Monto ($)</label>
+                    <input type="number" step="0.01" min="0.01" id="extra-monto" required>
+                </div>
+                <div>
+                    <label for="extra-vencimiento-display">Fecha Límite</label>
+                    <div class="date-field">
+                        <input type="text" class="date-display" id="extra-vencimiento-display" placeholder="dd/mm/aaaa" readonly>
+                        <input type="date" class="date-picker" id="extra-vencimiento" aria-label="Elegir fecha límite del cargo">
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary">Emitir Cargo Extraordinario</button>
+        </form>
+    </div>
+
+    <!-- SECCIÓN 3: EGRESOS OPERATIVOS -->
+    <div id="tab-egresos" class="section">
+        <h3>Registrar Egreso </h3>
+        <form id="form-egreso">
+            <div class="form-grid">
+                <div>
+                    <label>Concepto del Gasto</label>
+                    <input type="text" id="egreso-concepto" placeholder="Ej. Pago de luz " required>
+                </div>
+                <div>
+                    <label>Categoría</label>
+                    <select id="egreso-categoria" required>
+                        <option value="Servicios">Servicios</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
+                        <option value="Papelería">Papelería</option>
+                        <option value="Eventos">Eventos</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Monto ($)</label>
+                    <input type="number" step="0.01" min="0.01" id="egreso-monto" required>
+                </div>
+                <div>
+                    <label>Comprobante</label>
+                    <input type="text" id="egreso-comprobante" >
+                </div>
+            </div>
+            <button type="submit" class="btn-primary">Registrar Egreso</button>
+        </form>
+    </div>
+
+    <!-- SECCIÓN 4: CORTE DE CAJA POR RANGO DE FECHAS -->
+    <div id="tab-corte" class="section">
+        <h3>Corte de Caja </h3>
+        <div class="form-grid no-print">
+            <div>
+                <label for="corte-inicio-display">Desde</label>
+                <div class="date-field">
+                    <input type="text" class="date-display" id="corte-inicio-display" value="01/11/2026" placeholder="dd/mm/aaaa" readonly>
+                    <input type="date" class="date-picker" id="corte-inicio" value="2026-11-01" aria-label="Elegir fecha inicial del corte">
+                </div>
+            </div>
+            <div>
+                <label for="corte-fin-display">Hasta</label>
+                <div class="date-field">
+                    <input type="text" class="date-display" id="corte-fin-display" value="31/12/2026" placeholder="dd/mm/aaaa" readonly>
+                    <input type="date" class="date-picker" id="corte-fin" value="2026-12-31" aria-label="Elegir fecha final del corte">
+                </div>
+            </div>
+            <div class="corte-actions">
+                <button type="button" class="btn-primary" id="btn-generar-corte">Generar Corte</button>
+                <button type="button" class="btn-success" id="btn-exportar-csv">Exportar CSV</button>
+                <button type="button" class="tab-btn" id="btn-imprimir-corte">Imprimir / PDF</button>
+            </div>
+        </div>
+
+        <div id="resultado-corte" class="resultado-corte">
+            <div class="corte-box">
+                <div class="corte-row"><span>Saldo inicial acumulado:</span> <strong id="c-inicial">$0.00</strong></div>
+                <div class="corte-row"><span>Total ingresos del periodo:</span> <strong id="c-ingresos" class="corte-ingresos">$0.00</strong></div>
+                <div class="corte-row"><span>Total egresos del periodo:</span> <strong id="c-egresos" class="corte-egresos">$0.00</strong></div>
+                <div class="corte-row"><span>Flujo neto del periodo :</span> <strong id="c-flujo">$0.00</strong></div>
+                <div class="corte-row total"><span>SALDO FINAL EN CAJA</span> <span id="c-final">$0.00</span></div>
+            </div>
+
+            <h4>Desglose de Ingresos del Periodo</h4>
+            <table>
+                <thead><tr><th>Recibo</th><th>Fecha y hora</th><th>Socio</th><th>Concepto</th><th>Método</th><th>Monto</th></tr></thead>
+                <tbody id="corte-tabla-ingresos"></tbody>
+            </table>
+
+            <h4>Desglose de Egresos del Periodo</h4>
+            <table>
+                <thead><tr><th>Folio</th><th>Fecha y hora</th><th>Concepto</th><th>Categoría</th><th>Comprobante</th><th>Monto</th></tr></thead>
+                <tbody id="corte-tabla-egresos"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 5: PADRÓN DE SOCIOS -->
+    <div id="tab-socios" class="section">
+        <h3>Registrar Nuevo Socio</h3>
+        <form id="form-socio" class="form-socio">
+            <div class="form-grid">
+                <div>
+                    <label>Número de Socio </label>
+                    <input type="text" id="socio-num" readonly placeholder="Se asigna al guardar">
+                </div>
+                <div><label>Nombre Completo</label><input type="text" id="socio-nombre" required></div>
+                <div><label>Correo</label><input type="email" id="socio-correo" required></div>
+                <div><label for="socio-pass">Contraseña</label><input type="password" id="socio-pass" required></div>
+                <div><label>Cuota Mensual Base ($)</label><input type="number" min="0" step="0.01" id="socio-cuota" value="500.00" required></div>
+            </div>
+            <button type="submit" class="btn-primary">Guardar</button>
+        </form>
+
+        <h3>Lista de Miembros Registrados</h3>
+        <table>
+            <thead><tr><th>No. Socio</th><th>Nombre</th><th>Correo</th><th>Cuota Base</th><th>Estatus</th><th>Acciones</th></tr></thead>
+            <tbody id="tabla-socios"></tbody>
+        </table>
+    </div>
+</main>
+</div>
+
+<dialog id="modal-estado-socio" class="member-modal" aria-labelledby="modal-estado-socio-titulo">
+    <div class="member-modal-content">
+        <h2 id="modal-estado-socio-titulo">Cambiar estado del socio</h2>
+        <p class="member-modal-copy" id="modal-estado-socio-pregunta"></p>
+        <p class="member-modal-note" id="modal-estado-socio-nota"></p>
+        <div class="member-modal-actions">
+            <button type="button" id="btn-cancelar-estado-socio" class="modal-button cancel">Cancelar</button>
+            <button type="button" id="btn-confirmar-estado-socio" class="modal-button danger">Confirmar</button>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="modal-editar-socio" class="member-modal member-edit-modal" aria-labelledby="modal-editar-socio-titulo">
+    <div class="member-modal-content">
+        <h2 id="modal-editar-socio-titulo">Editar socio</h2>
+        <form id="form-editar-socio">
+            <div class="edit-member-grid">
+                <div>
+                    <label for="editar-socio-nombre">Nombre Completo</label>
+                    <input type="text" id="editar-socio-nombre" required>
+                </div>
+                <div>
+                    <label for="editar-socio-correo">Correo</label>
+                    <input type="email" id="editar-socio-correo" required>
+                </div>
+                <div>
+                    <label for="editar-socio-cuota">Cuota Mensual Base ($)</label>
+                    <input type="number" min="0" step="0.01" id="editar-socio-cuota" required>
+                </div>
+            </div>
+            <div class="member-modal-actions">
+                <button type="button" id="btn-cancelar-editar-socio" class="modal-button cancel">Cancelar</button>
+                <button type="submit" id="btn-confirmar-editar-socio" class="modal-button save">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>
